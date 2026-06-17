@@ -1,0 +1,46 @@
+{
+  "tools": [
+    {
+      "name": "get weather",
+      "description": "Gets weather.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "location": { "type": "string" } },
+        "required": ["location"]
+      }
+    },
+    {
+      "name": "deleteUser",
+      "description": "Permanently removes a user account and all of their data from the system.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "userId": { "type": "string", "description": "The user id" } },
+        "required": ["userId"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "search_database",
+      "description": "search",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "q": { "type": "string", "description": "the query" } },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "run",
+      "inputSchema": { "type": "string" }
+    },
+    {
+      "name": "list_items",
+      "description": "List items in the catalog.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "list_items",
+      "description": "Also lists items (oops, duplicate name).",
+      "inputSchema": { "type": "object", "properties": {} }
+    }
+  ]
+}

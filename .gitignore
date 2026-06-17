@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+oh-my-mcp.json
+oh-my-mcp.md

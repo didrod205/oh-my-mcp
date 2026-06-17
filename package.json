@@ -1,0 +1,72 @@
+{
+  "name": "oh-my-mcp",
+  "version": "0.1.0",
+  "description": "Lint your MCP server before a model chokes on it. oh-my-mcp checks an MCP server's tool definitions — names that break function-calling, missing/weak descriptions, invalid input schemas, and the context-window budget your toolset eats on every request — by reading a tools/list JSON or speaking the protocol to a live server over stdio. Local, deterministic, no API key.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "oh-my-mcp": "./dist/cli.js",
+    "omm": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "example": "node dist/cli.js lint examples/messy-server.tools.json",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "oh-my-mcp",
+    "mcp-server",
+    "mcp-tools",
+    "lint",
+    "linter",
+    "validator",
+    "json-schema",
+    "tool-calling",
+    "function-calling",
+    "ai",
+    "llm",
+    "anthropic",
+    "cli"
+  ],
+  "author": "didrod205 (https://github.com/didrod205)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/didrod205/oh-my-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/didrod205/oh-my-mcp/issues"
+  },
+  "homepage": "https://github.com/didrod205/oh-my-mcp#readme",
+  "dependencies": {
+    "cac": "^6.7.14",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
